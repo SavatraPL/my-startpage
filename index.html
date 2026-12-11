@@ -4,10 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>~/startpage</title>
+    <link rel="icon" type="image/png" href="icon2.png">
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #1b1b24; --fg: #d2d7f3; --accent: #e67e22; --lavender: #b69cdb; 
+            --bg: #1b1b24; --fg: #d2d7f3; --accent: #e67e22; --lavender: #b69cdb;
             --dark-gray: #4a4a58; --divider: rgba(182, 156, 219, 0.15);
             --glass-bg: rgba(27, 27, 36, 0.7);
         }
@@ -19,17 +20,45 @@
         [data-theme="midnight"] { --bg: #0f0f17; --fg: #a9b1d6; --accent: #7aa2f7; --lavender: #bb9af7; --dark-gray: #414868; --glass-bg: rgba(15, 15, 23, 0.8); }
         [data-theme="tokyo"] { --bg: #1a1b26; --fg: #cfc9c2; --accent: #ff007c; --lavender: #e0af68; --dark-gray: #565f89; --glass-bg: rgba(26, 27, 38, 0.7); }
 
+        [data-theme="wine"] { --bg: #1a1414; --fg: #d6d6d6; --accent: #a34a4a; --lavender: #8e7d7d; --dark-gray: #3d3434; --glass-bg: rgba(26, 20, 20, 0.85); }
+        [data-theme="evergreen"] { --bg: #0d1612; --fg: #cfd6d3; --accent: #6b8e7d; --lavender: #a3b1aa; --dark-gray: #2d3632; --glass-bg: rgba(13, 22, 18, 0.85); }
+        [data-theme="yale"] { --bg: #12161f; --fg: #d1d4db; --accent: #5e81ac; --lavender: #81a1c1; --dark-gray: #2e3440; --glass-bg: rgba(18, 22, 31, 0.85); }
+        [data-theme="vampire"] { --bg: #0f0f0f; --fg: #cccccc; --accent: #801a2d; --lavender: #5c5c5c; --dark-gray: #262626; --glass-bg: rgba(15, 15, 15, 0.9); }
+        [data-theme="gold-experience"] { --bg: #141b1b; --fg: #e0e0e0; --accent: #c99c33; --lavender: #708a8a; --dark-gray: #2a3333; --glass-bg: rgba(20, 27, 27, 0.85); }
+        [data-theme="nordic-light"] { --bg: #eceff4; --fg: #2e3440; --accent: #5e81ac; --lavender: #88c0d0; --dark-gray: #d8dee9; --glass-bg: rgba(236, 239, 244, 0.8); }
+	[data-theme="kanagawa"] { --bg: #1f1f28; --fg: #e3dfc8; --accent: #738b55; --lavender: #738b55; --dark-gray: #4a4658; --glass-bg: rgba(30, 30, 46, 0.7); }
+
         body {
-            background-color: var(--bg); color: var(--fg); font-family: 'JetBrains Mono', monospace;
-            display: flex; justify-content: center; align-items: center; min-height: 100vh; 
-            margin: 0; padding: 40px 20px; box-sizing: border-box;
-            overflow-x: hidden; overflow-y: auto;
+            background-color: var(--bg);
+            color: var(--fg);
+            font-family: 'JetBrains Mono', monospace;
+
+            /* Centering Logic */
+            display: flex;
+            justify-content: center; /* This centers it in big windows */
+            align-items: center;
+            min-height: 100vh;
+
+            /* The Buffer */
+            margin: 0;
+            padding: 40px 20px 40px 100px; /* The 100px on the right pushes it away from your sidebar */
+            box-sizing: border-box;
+
+            overflow-x: hidden;
+            overflow-y: auto;
         }
 
         body::-webkit-scrollbar { display: none; }
         body { -ms-overflow-style: none; scrollbar-width: none; }
 
-        .container { display: flex; gap: 60px; align-items: flex-start; width: fit-content; max-width: 1100px; justify-content: center; position: relative; }
+        .container {
+            display: flex;
+            gap: 60px;
+            align-items: flex-start;
+            width: fit-content;
+            max-width: 1100px;
+            position: relative;
+        }
 
         .image-container { position: relative; flex-shrink: 0; }
         .image-container img {
@@ -49,7 +78,7 @@
             position: absolute; bottom: 40px; right: 0; width: 220px;
             background: var(--glass-bg); backdrop-filter: blur(12px);
             visibility: hidden; opacity: 0; transform: translateY(10px);
-            transition: all 0.2s ease; pointer-events: none; overflow-y: auto; z-index: 100; 
+            transition: all 0.2s ease; pointer-events: none; overflow-y: auto; z-index: 100;
             border-radius: 8px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.1);
             max-height: 350px;
         }
@@ -58,21 +87,21 @@
         .dropdown-menu li:hover { color: var(--accent); background: rgba(255,255,255,0.08); }
         .toggle-item { border-bottom: 1px solid var(--divider); color: var(--lavender) !important; font-weight: bold; }
 
-        .content { display: flex; flex-direction: column; margin-top: 45px; width: 450px; }
+        .content { display: flex; flex-direction: column; margin-top: 35px; width: 450px; }
         h1 { color: var(--accent); font-size: 2.5rem; margin: 0; font-weight: 400; letter-spacing: -1px; }
-        .clock { color: var(--lavender); font-size: 1.1rem; margin-top: 8px; margin-bottom: 35px; }
+        .clock { color: var(--lavender); font-size: 1.1rem; margin-top: 8px; margin-bottom: 20px; }
 
         .search-bar {
             background: transparent; border: none; border-bottom: 1px solid var(--dark-gray);
-            padding: 8px 0; width: 360px; color: var(--fg); font-family: inherit;
-            font-size: 1.1rem; outline: none; opacity: 0.8; margin-bottom: 40px;
+            padding: 8px 0; width: 330px; color: var(--fg); font-family: inherit;
+            font-size: 1.1rem; outline: none; opacity: 0.8; margin-bottom: 37px;
         }
         .search-bar:focus { border-bottom: 1px solid var(--accent); opacity: 1; }
 
-        .links-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px 20px; width: 100%; }
+        .links-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 25px 0px; width: 80%; }
         .category h3 { color: var(--lavender); margin: 0 0 15px 0; font-weight: 400; font-size: 1.25rem; }
         .category ul { list-style: none; padding: 0; margin: 0; }
-        .category li { margin-bottom: 8px; font-size: 1rem; }
+        .category li { margin-bottom: 4px; font-size: 1rem; }
         .category a { color: var(--fg); text-decoration: none; transition: all 0.2s ease; }
         .category a:hover { color: var(--accent); padding-left: 6px; }
 
@@ -85,7 +114,7 @@
 
         .quote-container {
             position: fixed; bottom: 30px; left: 0; right: 0;
-            text-align: center; font-style: italic; color: var(--dark-gray); 
+            text-align: center; font-style: italic; color: var(--dark-gray);
             font-size: 0.8rem; opacity: 0.6; display: none; pointer-events: none;
         }
 
@@ -117,7 +146,7 @@
         <button class="icon-btn" id="notes-trigger" title="Notes"><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg></button>
     </div>
 
-    <div id="notes-window" class="notes-window" onclick="event.stopPropagation()"><textarea id="notepad" class="notepad" placeholder="Write something..."></textarea></div>
+    <div id="notes-window" class="notes-window" onclick="event.stopPropagation()"><textarea id="notepad" class="notepad" placeholder="Take notes."></textarea></div>
 
     <div class="container">
         <div class="image-container">
@@ -127,8 +156,26 @@
                 <button class="icon-btn" id="gallery-trigger"><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg></button>
                 <button class="icon-btn" id="settings-trigger"><svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></button>
             </div>
-            
-            <div id="theme-menu" class="dropdown-menu" onclick="event.stopPropagation()"><ul><li onclick="setTheme('default')">original</li><li onclick="setTheme('mocha')">catppuccin</li><li onclick="setTheme('blackwing')">black wing</li><li onclick="setTheme('paper')">paper (light)</li><li onclick="setTheme('rose')">rose pine</li><li onclick="setTheme('matcha')">cherry matcha</li><li onclick="setTheme('midnight')">midnight neon</li><li onclick="setTheme('tokyo')">tokyo night</li></ul></div>
+
+            <div id="theme-menu" class="dropdown-menu" onclick="event.stopPropagation()">
+                <ul>
+                    <li onclick="setTheme('default')">original</li>
+                    <li onclick="setTheme('mocha')">catppuccin</li>
+                    <li onclick="setTheme('blackwing')">black wing</li>
+                    <li onclick="setTheme('paper')">paper (light)</li>
+                    <li onclick="setTheme('rose')">rose pine</li>
+                    <li onclick="setTheme('matcha')">cherry matcha</li>
+                    <li onclick="setTheme('midnight')">midnight neon</li>
+                    <li onclick="setTheme('tokyo')">tokyo night</li>
+                    <li onclick="setTheme('wine')">wine</li>
+                    <li onclick="setTheme('evergreen')">evergreen</li>
+                    <li onclick="setTheme('yale')">yale</li>
+                    <li onclick="setTheme('vampire')">vampire</li>
+                    <li onclick="setTheme('gold-experience')">gold experience</li>
+                    <li onclick="setTheme('nordic-light')">nordic light</li>
+                    <li onclick="setTheme('kanagawa')">kanagawa</li>
+                </ul>
+            </div>
             <div id="gallery-menu" class="dropdown-menu" onclick="event.stopPropagation()"><ul id="gallery-list"><li class="toggle-item" id="auto-cycle-toggle" onclick="toggleAutoCycle(event)">auto-cycle: on</li></ul></div>
             <div id="settings-menu" class="dropdown-menu" onclick="event.stopPropagation()"><ul>
                 <li class="toggle-item" id="notes-toggle" onclick="toggleFeature('notes', event)">feature: notes on</li>
@@ -172,41 +219,40 @@
         const searchInput = document.getElementById('search-bar');
         const notepad = document.getElementById('notepad');
         const timerDisplay = document.getElementById('timer-display');
-        const images = ["./birddd.png", "./csm.png", "./arima.png", "./sandevistan.png", "./bluebond.png", "./musashi.png", "./vagabond.png", "./vinland.png", "./malenia.png", "./aurafarm.png", "./steamtrain.png", "./csdevil.png", "./infinite.png", "./kurosaki.png", "./touka.png", "./unravel.png", "./giovanna.png", "./silverchariot.png", "./bloom.png", "./slily.png", "./ichigo.png"];
+        const images = ["./birddd.png", "./csm.png", "./arima.png", "./sandevistan.png", "./bluebond.png", "./musashi.png", "./vagabond.png", "./vinland.png", "./malenia.png", "./aurafarm.png", "./steamtrain.png", "./csdevil.png", "./infinite.png", "./kurosaki.png", "./touka.png", "./unravel.png", "./giovanna.png", "./silverchariot.png", "./bloom.png", "./slily.png", "./ichigo.png", "./ayanami.png", "./rinascimento.png", "./alucard.png", "./tiger.png", "./meincoon.png"];
         const quotes = [
-    "\"A battle lost now helps to win the war later.\" - Pijus",
-    "\"There is nothing to worry about. Just do/start.\" - Arnas Atkočaitis",
-    "\"You only live once, enjoy every moment.\" - Gvidas Mickevičius",
-    "\"Don't look at the clock; do what it does - keep going.\" - Elijus Jocius",
-    "\"Picture the future / And focus on the settings\" - Mae",
-    "\"In your youth, do everything your heart desires or even fears... errors are expected only from a young person, only they will be forgiven.\" - Nojus Pakalka",
-    "\"Do not give up, even in the hardest moments.\" - Armandas Vitkevičius",
-    "\"An envious mind is cold and poisonous, increasing the pain of life.\" - Kevinas Antanavičius",
-    "\"Your worst battle is between what you know and what you feel...\" - Colin Dekker",
-    "\"Even a small step forward is still forward.\" - Armandas Gailiūnas",
-    "\"The biggest mistake a person can make now... is to give up.\" - Shaolin monk",
-    "\"But it ain't about how hard you hit. It's about how hard you can get hit and keep moving forward.\" - Sylvester Stallone (Rocky Balboa)",
-    "\"It is okay if the only thing you did this year was survive.\" - Noel Deyzel",
-    "\"Sadness is a dagger, sharpened to strike you in the heart.\" - Berserk",
-    "\"Look at yourself more simply, and at the world - more deeply.\" - Miyamoto Musashi",
-    "\"Never trust anyone blindly - remember that the devil was once an angel.\" - Tokyo Ghoul",
-    "\"Don't be sorry. Be better.\" - God of War (2018)",
-    "\"It is hard to turn a new page when you know that a person from the previous chapter will no longer be in your life. However, the story must continue.\" - Jared Leonard",
-    "\"The process is more important than the result: Discipline must not become a prison.\"",
-    "\"Authenticity and simplicity - you don't need to act like someone else to leave an impression.\"",
-    "\"Your only limit is YOU. PLUS ULTRA\"",
-    "\"Discipline - Be a man with Control, not a man with excuse.\"",
-    "\"If you ask God for strength, he will give you weights, not muscles.\"",
-    "\"If you ask for flowers, do not be surprised that it started to rain.\"",
-    "\"Men like to say: 'I would die for you,' as if death were a proof of love. But would you live for her?\"",
-    "\"Christ shows us that living and forgiving is harder than killing or dying, yet it gives a more meaningful result.\"",
-    "\"Tikrumas laimi: Keanu energija nėra vaidyba.\"",
-    "\"If you want to live a happy life, tie it to a goal, not to people or things.\"",
-    "\"The world is a cruel place, but it is also very beautiful.\"",
-    "\"You cannot change what you are, only what you do.\"",
-    "\"A person who has a 'why' to live can bear almost any 'how'.\"",
-    "\"Everything you've ever wanted is on the other side of fear.\""
-];
+            "\"A battle lost now helps to win the war later.\" - Pijus",
+            "\"There is nothing to worry about. Just do/start.\" - Arnas Atkočaitis",
+            "\"You only live once, enjoy every moment.\" - Gvidas Mickevičius",
+            "\"Don't look at the clock; do what it does - keep going.\" - Elijus Jocius",
+            "\"Picture the future / And focus on the settings\" - Mae",
+            "\"In your youth, do everything your heart desires or even fears... errors are expected only from a young person, only they will be forgiven.\" - Nojus Pakalka",
+            "\"Do not give up, even in the hardest moments.\" - Armandas Vitkevičius",
+            "\"An envious mind is cold and poisonous, increasing the pain of life.\" - Kevinas Antanavičius",
+            "\"Your worst battle is between what you know and what you feel...\" - Colin Dekker",
+            "\"Even a small step forward is still forward.\" - Armandas Gailiūnas",
+            "\"The biggest mistake a person can make now... is to give up.\" - Shaolin monk",
+            "\"But it ain't about how hard you hit. It's about how hard you can get hit and keep moving forward.\" - Sylvester Stallone (Rocky Balboa)",
+            "\"It is okay if the only thing you did this year was survive.\" - Noel Deyzel",
+            "\"Sadness is a dagger, sharpened to strike you in the heart.\" - Berserk",
+            "\"Look at yourself more simply, and at the world - more deeply.\" - Miyamoto Musashi",
+            "\"Never trust anyone blindly - remember that the devil was once an angel.\" - Tokyo Ghoul",
+            "\"Don't be sorry. Be better.\" - God of War (2018)",
+            "\"It is hard to turn a new page when you know that a person from the previous chapter will no longer be in your life. However, the story must continue.\" - Jared Leonard",
+            "\"The process is more important than the result: Discipline must not become a prison.\"",
+            "\"Authenticity and simplicity - you don't need to act like someone else to leave an impression.\"",
+            "\"Your only limit is YOU. PLUS ULTRA\"",
+            "\"Discipline - Be a man with Control, not a man with excuse.\"",
+            "\"If you ask God for strength, he will give you weights, not muscles.\"",
+            "\"If you ask for flowers, do not be surprised that it started to rain.\"",
+            "\"Men like to say: 'I would die for you,' as if death were a proof of love. But would you live for her?\"",
+            "\"Christ shows us that living and forgiving is harder than killing or dying, yet it gives a more meaningful result.\"",
+            "\"If you want to live a happy life, tie it to a goal, not to people or things.\"",
+            "\"The world is a cruel place, but it is also very beautiful.\"",
+            "\"You cannot change what you are, only what you do.\"",
+            "\"A person who has a 'why' to live can bear almost any 'how'.\"",
+            "\"Everything you've ever wanted is on the other side of fear.\""
+        ];
 
         let currentImgIdx = parseInt(localStorage.getItem('last-img-idx')) || 0;
         let autoCycle = localStorage.getItem('auto-cycle') !== 'off';
@@ -227,8 +273,21 @@
             e.preventDefault();
             let q = searchInput.value.trim();
             if (!q) return;
-            if (q.startsWith('y!')) window.location.href = `https://www.youtube.com/results?search_query=${encodeURIComponent(q.split('!')[1])}`;
-            else window.location.href = q.includes('.') ? (q.startsWith('http') ? q : `https://${q}`) : `https://www.google.com/search?q=${encodeURIComponent(q)}`;
+
+            // YouTube shortcut
+            if (q.startsWith('y!')) {
+                let query = q.slice(2).trim();
+                window.location.href = `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`;
+            }
+            // Google shortcut
+            else if (q.startsWith('g!')) {
+                let query = q.slice(2).trim();
+                window.location.href = `https://www.google.com/search?q=${encodeURIComponent(query)}`;
+            }
+            // Default: DuckDuckGo
+            else {
+                window.location.href = `https://duckduckgo.com/?q=${encodeURIComponent(q)}`;
+            }
         }
 
         const menus = ['theme-menu', 'gallery-menu', 'settings-menu', 'notes-window'];
@@ -240,7 +299,7 @@
         document.getElementById('settings-trigger').onclick = (e) => { e.stopPropagation(); const o = document.getElementById('settings-menu').classList.contains('open'); closeAll(); if(!o) document.getElementById('settings-menu').classList.add('open'); };
 
         function setTheme(t) { document.documentElement.setAttribute('data-theme', t); localStorage.setItem('preferred-theme', t); closeAll(); }
-        
+
         function toggleFeature(feat, e) {
             e.stopPropagation();
             let state = localStorage.getItem(feat + '-enabled') === 'on' ? 'off' : 'on';
@@ -296,7 +355,7 @@
         };
 
         window.onclick = () => closeAll();
-        window.onkeydown = (e) => { 
+        window.onkeydown = (e) => {
             if(e.key === 'Escape') {
                 closeAll();
                 searchInput.value = "";
@@ -308,7 +367,7 @@
                 setImg(nextIdx);
             }
             if (document.activeElement !== searchInput && document.activeElement !== notepad && document.activeElement !== timerDisplay && e.key.length === 1 && !e.ctrlKey) {
-                searchInput.focus(); 
+                searchInput.focus();
             }
         };
     </script>

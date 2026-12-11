@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>~/startpage</title>
+    <link rel="icon" type="image/png" href="icon2.png">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #141715; --fg: #d6dbd7; --accent: #4aa878; --lavender: #8fa399;
+            --dark-gray: #59635d; --divider: rgba(214, 219, 215, 0.14);
+            --glass-bg: rgba(20, 23, 21, 0.94);
+        }
+        [data-theme="mocha"] { --bg: #1e1e2e; --fg: #cdd6f4; --accent: #fab387; --lavender: #cba6f7; --dark-gray: #6c7086; --glass-bg: rgba(30, 30, 46, 0.94); }
+        [data-theme="blackwing"] { --bg: #0d0d0f; --fg: #e0e0e0; --accent: #9b111e; --lavender: #889296; --dark-gray: #4a5256; --glass-bg: rgba(13, 13, 15, 0.96); }
+        [data-theme="paper"] { --bg: #f6f4ef; --fg: #2f2e2c; --accent: #256d9c; --lavender: #666c73; --dark-gray: #9a958c; --glass-bg: rgba(246, 244, 239, 0.96); }
+        [data-theme="rose"] { --bg: #191724; --fg: #e0def4; --accent: #ebbcba; --lavender: #c4a7e7; --dark-gray: #6e6a86; --glass-bg: rgba(25, 23, 36, 0.94); }
+        [data-theme="matcha"] { --bg: #1d211e; --fg: #e7ece8; --accent: #bad797; --lavender: #9ab386; --dark-gray: #5a635c; --glass-bg: rgba(29, 33, 30, 0.94); }
+        [data-theme="midnight"] { --bg: #0f0f17; --fg: #a9b1d6; --accent: #7aa2f7; --lavender: #bb9af7; --dark-gray: #4b5378; --glass-bg: rgba(15, 15, 23, 0.94); }
+        [data-theme="tokyo"] { --bg: #1a1b26; --fg: #cfc9c2; --accent: #ff007c; --lavender: #e0af68; --dark-gray: #5c658f; --glass-bg: rgba(26, 27, 38, 0.94); }
+
+        [data-theme="wine"] { --bg: #1a1414; --fg: #d6d6d6; --accent: #b85454; --lavender: #9a8888; --dark-gray: #524646; --glass-bg: rgba(26, 20, 20, 0.95); }
+        [data-theme="evergreen"] { --bg: #0d1612; --fg: #cfd6d3; --accent: #6b9e86; --lavender: #a3b1aa; --dark-gray: #3f4d47; --glass-bg: rgba(13, 22, 18, 0.95); }
+        [data-theme="yale"] { --bg: #12161f; --fg: #d1d4db; --accent: #5e81ac; --lavender: #81a1c1; --dark-gray: #464f61; --glass-bg: rgba(18, 22, 31, 0.95); }
+        [data-theme="vampire"] { --bg: #0f0f0f; --fg: #cccccc; --accent: #9c2238; --lavender: #7a7a7a; --dark-gray: #424242; --glass-bg: rgba(15, 15, 15, 0.96); }
+        [data-theme="gold-experience"] { --bg: #141b1b; --fg: #e0e0e0; --accent: #c99c33; --lavender: #85a1a1; --dark-gray: #414f4f; --glass-bg: rgba(20, 27, 27, 0.95); }
+        [data-theme="nordic-light"] { --bg: #eceff4; --fg: #2e3440; --accent: #5e81ac; --lavender: #4c566a; --dark-gray: #9aa3b2; --glass-bg: rgba(236, 239, 244, 0.96); }
+        [data-theme="kanagawa"] { --bg: #1f1f28; --fg: #e3dfc8; --accent: #7fa05b; --lavender: #957fb8; --dark-gray: #5a556b; --glass-bg: rgba(31, 31, 40, 0.94); }
+
+        * { box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--fg);
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 300;
+            font-size: 0.95rem;
+            line-height: 1.55;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 48px 24px 68px 24px;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+
+        body::-webkit-scrollbar { display: none; }
+        body { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .sheet {
+            width: 100%;
+            max-width: 440px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .block {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .cmd {
+            color: var(--fg);
+            font-weight: 400;
+        }
+        .cmd .ps1 {
+            color: var(--accent);
+            margin-right: 6px;
+        }
+
+        .who-line {
+            color: var(--fg);
+            padding-left: 0;
+        }
+        .who-meta {
+            color: var(--dark-gray);
+            font-size: 0.85rem;
+        }
+
+        .listing {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-top: 2px;
+        }
+
+        .row-item {
+            display: grid;
+            grid-template-columns: 155px 1fr;
+            gap: 14px;
+            align-items: baseline;
+        }
+
+        .row-item a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            text-decoration-thickness: 1px;
+            width: fit-content;
+            transition: opacity 0.15s ease, color 0.15s ease;
+        }
+        .row-item a:hover {
+            color: var(--fg);
+        }
+
+        .row-desc {
+            color: var(--dark-gray);
+            font-size: 0.88rem;
+        }
+
+        .search-line {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .search-line .ps1 {
+            color: var(--accent);
+            font-weight: 400;
+        }
+        .search-input {
+            background: transparent;
+            border: none;
+            color: var(--fg);
+            font-family: inherit;
+            font-weight: 300;
+            font-size: 0.95rem;
+            padding: 0;
+            width: 100%;
+            outline: none;
+        }
+        .search-input::placeholder {
+            color: var(--dark-gray);
+        }
+
+        .cursor-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .cursor-prompt {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 400;
+        }
+        .cursor-prompt .ps1 { color: var(--accent); }
+        .block-cursor {
+            display: inline-block;
+            width: 8px;
+            height: 15px;
+            background: var(--fg);
+            animation: blink 1.1s step-end infinite;
+            vertical-align: middle;
+        }
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        .mini-controls {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.82rem;
+            position: relative;
+        }
+        .text-btn {
+            background: transparent;
+            border: none;
+            padding: 0;
+            color: var(--dark-gray);
+            font-family: inherit;
+            font-size: 0.82rem;
+            cursor: pointer;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+        .text-btn:hover, .text-btn.active {
+            color: var(--accent);
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            bottom: 26px;
+            right: 0;
+            width: 210px;
+            background: var(--glass-bg);
+            border: 1px solid var(--divider);
+            border-radius: 3px;
+            visibility: hidden;
+            opacity: 0;
+            transform: translateY(6px);
+            transition: all 0.16s ease;
+            pointer-events: none;
+            max-height: 300px;
+            overflow-y: auto;
+            z-index: 100;
+        }
+        .dropdown-menu ul { list-style: none; margin: 0; padding: 4px 0; }
+        .dropdown-menu.open { visibility: visible; opacity: 1; transform: translateY(0); pointer-events: auto; }
+        .dropdown-menu li {
+            font-size: 0.82rem;
+            color: var(--fg);
+            padding: 6px 14px;
+            cursor: pointer;
+        }
+        .dropdown-menu li:hover {
+            color: var(--accent);
+            background: rgba(255, 255, 255, 0.04);
+        }
+        .toggle-item {
+            color: var(--lavender) !important;
+            border-bottom: 1px solid var(--divider);
+        }
+
+        .pomodoro-box {
+            display: none;
+            padding-top: 4px;
+        }
+        .timer-line {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .timer-display {
+            color: var(--fg);
+            font-weight: 400;
+            outline: none;
+            border-bottom: 1px dashed var(--dark-gray);
+            cursor: text;
+        }
+        .timer-display:focus {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+        }
+        .timer-btn {
+            background: transparent;
+            border: none;
+            padding: 0;
+            color: var(--dark-gray);
+            font-family: inherit;
+            font-size: 0.85rem;
+            cursor: pointer;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+        .timer-btn:hover { color: var(--accent); }
+
+        .notes-drawer {
+            display: none;
+            border-top: 1px solid var(--divider);
+            padding-top: 12px;
+        }
+        .notes-drawer.open { display: block; }
+        .notepad {
+            width: 100%;
+            min-height: 110px;
+            background: transparent;
+            border: none;
+            color: var(--fg);
+            font-family: inherit;
+            font-weight: 300;
+            font-size: 0.88rem;
+            line-height: 1.5;
+            resize: vertical;
+            outline: none;
+        }
+        .notepad::placeholder { color: var(--dark-gray); }
+
+        .quote-container {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            left: 24px;
+            right: 24px;
+            text-align: center;
+            font-style: italic;
+            color: var(--dark-gray);
+            font-size: 0.78rem;
+            pointer-events: none;
+        }
+
+        @media (max-width: 520px) {
+            body { align-items: flex-start; padding-top: 40px; }
+            .row-item { grid-template-columns: 1fr; gap: 2px; }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="sheet">
+        <section class="block">
+            <div class="cmd"><span class="ps1">$</span>Savatra</div>
+            <div class="who-line"><span id="greeting">Good evening.</span> <span class="who-meta" id="clock">00:00:00 | 11/12/2026</span></div>
+        </section>
+
+        <section class="block">
+            <div class="cmd"><span class="ps1">$</span>ls ~/links</div>
+            <div class="listing">
+                <div class="row-item"><a href="https://youtube.com">youtube/</a><span class="row-desc">~/general</span></div>
+                <div class="row-item"><a href="https://reddit.com">reddit/</a><span class="row-desc">~/general</span></div>
+                <div class="row-item"><a href="https://pinterest.com">pinterest/</a><span class="row-desc">~/general</span></div>
+                <div class="row-item"><a href="https://tamo.lt">tamo/</a><span class="row-desc">~/school</span></div>
+                <div class="row-item"><a href="https://office.com">office365/</a><span class="row-desc">~/school&amp; mail</span></div>
+                <div class="row-item"><a href="https://spotidownloader.com">spotidownloader/</a><span class="row-desc">~/util</span></div>
+                <div class="row-item"><a href="https://virustotal.com">virustotal/</a><span class="row-desc">~/util</span></div>
+                <div class="row-item"><a href="https://proton.me/mail">proton-mail/</a><span class="row-desc">~/util</span></div>
+            </div>
+        </section>
+
+        <section class="block">
+            <form class="search-line" onsubmit="handleSearch(event)">
+                <span class="ps1">$</span>
+                <input type="text" id="search-bar" class="search-input" placeholder="search (y! yt, g! google, else ddg)" autocomplete="off">
+            </form>
+        </section>
+
+        <section id="pomodoro" class="block pomodoro-box">
+            <div class="cmd"><span class="ps1">$</span>pomodoro</div>
+            <div class="timer-line">
+                <span id="timer-display" class="timer-display" contenteditable="true" spellcheck="false" title="Edit minutes and press Enter">25:00</span>
+                <button type="button" class="timer-btn" onclick="startTimer()">start</button>
+                <button type="button" class="timer-btn" onclick="pauseTimer()">pause</button>
+                <button type="button" class="timer-btn" onclick="resetTimer()">reset</button>
+            </div>
+        </section>
+
+        <section id="notes-section" class="block">
+            <div id="notes-drawer" class="notes-drawer">
+                <div class="cmd" style="margin-bottom: 6px;"><span class="ps1">$</span>cat ~/notes.txt</div>
+                <textarea id="notepad" class="notepad" placeholder="write something..."></textarea>
+            </div>
+        </section>
+
+        <section class="cursor-row">
+            <div class="cursor-prompt"><span class="ps1">$</span><span class="block-cursor"></span></div>
+            <div class="mini-controls">
+                <button type="button" id="notes-trigger" class="text-btn">notes</button>
+                <button type="button" id="theme-trigger" class="text-btn">theme</button>
+                <button type="button" id="settings-trigger" class="text-btn">config</button>
+
+                <div id="theme-menu" class="dropdown-menu" onclick="event.stopPropagation()">
+                    <ul>
+                        <li onclick="setTheme('default')">default (forest)</li>
+                        <li onclick="setTheme('mocha')">catppuccin</li>
+                        <li onclick="setTheme('blackwing')">black wing</li>
+                        <li onclick="setTheme('paper')">paper (light)</li>
+                        <li onclick="setTheme('rose')">rose pine</li>
+                        <li onclick="setTheme('matcha')">cherry matcha</li>
+                        <li onclick="setTheme('midnight')">midnight neon</li>
+                        <li onclick="setTheme('tokyo')">tokyo night</li>
+                        <li onclick="setTheme('wine')">wine</li>
+                        <li onclick="setTheme('evergreen')">evergreen</li>
+                        <li onclick="setTheme('yale')">yale</li>
+                        <li onclick="setTheme('vampire')">vampire</li>
+                        <li onclick="setTheme('gold-experience')">gold experience</li>
+                        <li onclick="setTheme('nordic-light')">nordic light</li>
+                        <li onclick="setTheme('kanagawa')">kanagawa</li>
+                    </ul>
+                </div>
+
+                <div id="settings-menu" class="dropdown-menu" onclick="event.stopPropagation()">
+                    <ul>
+                        <li class="toggle-item" id="notes-toggle" onclick="toggleFeature('notes', event)">notes: on</li>
+                        <li class="toggle-item" id="timer-toggle" onclick="toggleFeature('timer', event)">timer: off</li>
+                        <li class="toggle-item" id="quote-toggle" onclick="toggleFeature('quote', event)">quote: off</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="quote-container" class="quote-container"><span id="quote-text"></span></div>
+
+    <script>
+        const searchInput = document.getElementById('search-bar');
+        const notepad = document.getElementById('notepad');
+        const timerDisplay = document.getElementById('timer-display');
+        const quotes = [
+            "\"A battle lost now helps to win the war later.\" - Pijus",
+            "\"There is nothing to worry about. Just do/start.\" - Arnas Atkočaitis",
+            "\"You only live once, enjoy every moment.\" - Gvidas Mickevičius",
+            "\"Don't look at the clock; do what it does - keep going.\" - Elijus Jocius",
+            "\"Picture the future / And focus on the settings\" - Mae",
+            "\"In your youth, do everything your heart desires or even fears... errors are expected only from a young person, only they will be forgiven.\" - Nojus Pakalka",
+            "\"Do not give up, even in the hardest moments.\" - Armandas Vitkevičius",
+            "\"An envious mind is cold and poisonous, increasing the pain of life.\" - Kevinas Antanavičius",
+            "\"Your worst battle is between what you know and what you feel...\" - Colin Dekker",
+            "\"Even a small step forward is still forward.\" - Armandas Gailiūnas",
+            "\"The biggest mistake a person can make now... is to give up.\" - Shaolin monk",
+            "\"But it ain't about how hard you hit. It's about how hard you can get hit and keep moving forward.\" - Sylvester Stallone (Rocky Balboa)",
+            "\"It is okay if the only thing you did this year was survive.\" - Noel Deyzel",
+            "\"Sadness is a dagger, sharpened to strike you in the heart.\" - Berserk",
+            "\"Look at yourself more simply, and at the world - more deeply.\" - Miyamoto Musashi",
+            "\"Never trust anyone blindly - remember that the devil was once an angel.\" - Tokyo Ghoul",
+            "\"Don't be sorry. Be better.\" - God of War (2018)",
+            "\"It is hard to turn a new page when you know that a person from the previous chapter will no longer be in your life. However, the story must continue.\" - Jared Leonard",
+            "\"The process is more important than the result: Discipline must not become a prison.\"",
+            "\"Authenticity and simplicity - you don't need to act like someone else to leave an impression.\"",
+            "\"Your only limit is YOU. PLUS ULTRA\"",
+            "\"Discipline - Be a man with Control, not a man with excuse.\"",
+            "\"If you ask God for strength, he will give you weights, not muscles.\"",
+            "\"If you ask for flowers, do not be surprised that it started to rain.\"",
+            "\"Men like to say: 'I would die for you,' as if death were a proof of love. But would you live for her?\"",
+            "\"Christ shows us that living and forgiving is harder than killing or dying, yet it gives a more meaningful result.\"",
+            "\"If you want to live a happy life, tie it to a goal, not to people or things.\"",
+            "\"The world is a cruel place, but it is also very beautiful.\"",
+            "\"You cannot change what you are, only what you do.\"",
+            "\"A person who has a 'why' to live can bear almost any 'how'.\"",
+            "\"Everything you've ever wanted is on the other side of fear.\""
+        ];
+
+        let timerInterval, isRunning = false;
+        let defaultTime = parseInt(localStorage.getItem('timer-custom-val')) || 1500;
+        let timeLeft = defaultTime;
+
+        function updateClock() {
+            const now = new Date();
+            document.getElementById('clock').innerText = `${now.toLocaleTimeString([], { hour12: false })} | ${now.getDate()}/${now.getMonth() + 1}/${now.getFullYear()}`;
+            const hrs = now.getHours();
+            document.getElementById('greeting').innerText = hrs < 12 ? "Good morning." : hrs < 18 ? "Good afternoon." : hrs < 22 ? "Good evening." : "Late night.";
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        function handleSearch(e) {
+            e.preventDefault();
+            const q = searchInput.value.trim();
+            if (!q) return;
+
+            if (q.startsWith('y!')) {
+                window.location.href = `https://www.youtube.com/results?search_query=${encodeURIComponent(q.slice(2).trim())}`;
+            } else if (q.startsWith('g!')) {
+                window.location.href = `https://www.google.com/search?q=${encodeURIComponent(q.slice(2).trim())}`;
+            } else {
+                window.location.href = `https://duckduckgo.com/?q=${encodeURIComponent(q)}`;
+            }
+        }
+
+        const menus = ['theme-menu', 'settings-menu'];
+        function closeAllMenus() {
+            menus.forEach(id => document.getElementById(id).classList.remove('open'));
+        }
+
+        document.getElementById('notes-trigger').onclick = (e) => {
+            e.stopPropagation();
+            const drawer = document.getElementById('notes-drawer');
+            drawer.classList.toggle('open');
+            if (drawer.classList.contains('open')) notepad.focus();
+        };
+
+        document.getElementById('theme-trigger').onclick = (e) => {
+            e.stopPropagation();
+            const isOpen = document.getElementById('theme-menu').classList.contains('open');
+            closeAllMenus();
+            if (!isOpen) document.getElementById('theme-menu').classList.add('open');
+        };
+
+        document.getElementById('settings-trigger').onclick = (e) => {
+            e.stopPropagation();
+            const isOpen = document.getElementById('settings-menu').classList.contains('open');
+            closeAllMenus();
+            if (!isOpen) document.getElementById('settings-menu').classList.add('open');
+        };
+
+        function setTheme(t) {
+            document.documentElement.setAttribute('data-theme', t);
+            localStorage.setItem('preferred-theme', t);
+            closeAllMenus();
+        }
+
+        function toggleFeature(feat, e) {
+            e.stopPropagation();
+            const next = localStorage.getItem(feat + '-enabled') === 'on' ? 'off' : 'on';
+            localStorage.setItem(feat + '-enabled', next);
+            applyFeatures();
+        }
+
+        function applyFeatures() {
+            const notesOn = localStorage.getItem('notes-enabled') !== 'off';
+            const timerOn = localStorage.getItem('timer-enabled') === 'on';
+            const quoteOn = localStorage.getItem('quote-enabled') === 'on';
+
+            document.getElementById('notes-trigger').style.display = notesOn ? 'inline' : 'none';
+            if (!notesOn) document.getElementById('notes-drawer').classList.remove('open');
+            document.getElementById('pomodoro').style.display = timerOn ? 'flex' : 'none';
+            document.getElementById('quote-container').style.display = quoteOn ? 'block' : 'none';
+
+            document.getElementById('notes-toggle').innerText = `notes: ${notesOn ? 'on' : 'off'}`;
+            document.getElementById('timer-toggle').innerText = `timer: ${timerOn ? 'on' : 'off'}`;
+            document.getElementById('quote-toggle').innerText = `quote: ${quoteOn ? 'on' : 'off'}`;
+        }
+
+        function startTimer() {
+            if (isRunning) return;
+            isRunning = true;
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    isRunning = false;
+                    alert("Time's up!");
+                    resetTimer();
+                }
+            }, 1000);
+        }
+        function pauseTimer() { clearInterval(timerInterval); isRunning = false; }
+        function resetTimer() { pauseTimer(); timeLeft = defaultTime; updateTimerDisplay(); }
+        function updateTimerDisplay() {
+            const m = Math.floor(timeLeft / 60);
+            const s = timeLeft % 60;
+            timerDisplay.innerText = `${m}:${s < 10 ? '0' : ''}${s}`;
+        }
+
+        timerDisplay.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                const val = parseInt(timerDisplay.innerText);
+                if (!isNaN(val) && val > 0) {
+                    defaultTime = val * 60;
+                    localStorage.setItem('timer-custom-val', defaultTime);
+                    resetTimer();
+                }
+                timerDisplay.blur();
+            }
+        });
+
+        notepad.oninput = () => localStorage.setItem('startpage-notes', notepad.value);
+
+        window.onload = () => {
+            setTheme(localStorage.getItem('preferred-theme') || 'default');
+            applyFeatures();
+            document.getElementById('quote-text').innerText = quotes[Math.floor(Math.random() * quotes.length)];
+            notepad.value = localStorage.getItem('startpage-notes') || "";
+            updateTimerDisplay();
+            searchInput.focus();
+        };
+
+        window.onclick = () => closeAllMenus();
+
+        window.onkeydown = (e) => {
+            if (e.key === 'Escape') {
+                closeAllMenus();
+                document.getElementById('notes-drawer').classList.remove('open');
+                searchInput.value = "";
+                searchInput.focus();
+            }
+            if (
+                document.activeElement !== searchInput &&
+                document.activeElement !== notepad &&
+                document.activeElement !== timerDisplay &&
+                e.key.length === 1 &&
+                !e.ctrlKey && !e.metaKey && !e.altKey
+            ) {
+                searchInput.focus();
+            }
+        };
+    </script>
+</body>
+</html>

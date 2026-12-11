@@ -9,7 +9,7 @@ This is a custom made start-page. It's minimal, terminal-inspired and still not 
 
 * **Shorthand Commands**:
     * `y! [query]` — Search YouTube directly.
-    
+    * `g! [quary]` — NEW query for google search instead of duckduckgo!
 * **Dynamic Artwork**: A vertical gallery with a custom-built upward-opening menu. (limited/handful of images)
 
 * **Auto-Cycle Mode**: Optional slideshow mode that rotates backgrounds every 30 seconds. (limited)
